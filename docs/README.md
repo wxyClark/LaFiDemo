@@ -26,7 +26,8 @@
 | 文档 | 内容 |
 | --- | --- |
 | [adr/TEMPLATE.md](adr/TEMPLATE.md) | ADR 模板：章节结构与状态流转（Proposed → Accepted → Deprecated/Superseded）的唯一出处，新建 ADR 复制填写 |
-| [adr/0001-module-structure.md](adr/0001-module-structure.md) | ADR-0001 模块目录结构与跨模块调用规则（Proposed） |
+| [adr/0001-module-structure.md](adr/0001-module-structure.md) | ADR-0001 模块目录结构与跨模块调用规则（Approved） |
+| [adr/0002-module-layout-alignment.md](adr/0002-module-layout-alignment.md) | ADR-0002 模块布局对齐：域模块分层标准与遗留扁平模块收敛（Accepted） |
 
 ## 开发规范
 
