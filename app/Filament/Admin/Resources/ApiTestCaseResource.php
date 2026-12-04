@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ApiTestCaseResource\Pages;
-use App\Modules\Domains\ApiTesting\Models\ApiEnvironment;
-use App\Modules\Domains\ApiTesting\Models\ApiInterface;
 use App\Modules\Domains\ApiTesting\Models\ApiTestCase;
+use App\Modules\Domains\ApiTesting\Services\ApiEnvironmentQueryService;
+use App\Modules\Domains\ApiTesting\Services\ApiInterfaceQueryService;
 use App\Modules\Domains\ApiTesting\Services\TestExecutorService;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
@@ -52,17 +52,16 @@ class ApiTestCaseResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('interface_id')
                             ->label('所属接口')
-                            ->options(fn () => ApiInterface::with('function.module')->get()
-                                ->mapWithKeys(fn ($i) => [$i->id => $i->function->module->name.' > '.$i->function->name.' > '.$i->name]))
+                            ->options(fn () => app(ApiInterfaceQueryService::class)->optionsWithModule())
                             ->required()
                             ->searchable()
                             ->preload(),
 
                         Forms\Components\Select::make('environment_id')
                             ->label('测试环境')
-                            ->options(fn () => ApiEnvironment::pluck('name', 'id'))
+                            ->options(fn () => app(ApiEnvironmentQueryService::class)->nameIdOptions())
                             ->required()
-                            ->default(fn () => ApiEnvironment::where('is_default', true)->first()?->id),
+                            ->default(fn () => app(ApiEnvironmentQueryService::class)->defaultId()),
 
                         Forms\Components\TextInput::make('name')
                             ->label('用例名称')
