@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Contracts;
+namespace App\Modules\Xinfutong\Application;
 
-use App\Modules\Domains\Xinfutong\Models\Account;
+use App\Modules\Xinfutong\Infrastructure\Account;
 use Illuminate\Database\Eloquent\Collection;
 
 /**

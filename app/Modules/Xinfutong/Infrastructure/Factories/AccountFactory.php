@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Database\Factories;
+namespace App\Modules\Xinfutong\Infrastructure\Factories;
 
-use App\Modules\Domains\Xinfutong\Models\Account;
+use App\Modules\Xinfutong\Infrastructure\Account;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AccountFactory extends Factory

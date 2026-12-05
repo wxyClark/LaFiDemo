@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\XinfutongApprovalResource\Pages;
-use App\Modules\Domains\Xinfutong\Enums\ApprovalStatus;
-use App\Modules\Domains\Xinfutong\Models\ApprovalRequest;
-use App\Modules\Domains\Xinfutong\Services\XinfutongService;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
+use App\Modules\Xinfutong\Application\XinfutongService;
+use App\Modules\Xinfutong\Domain\ApprovalStatus;
+use App\Modules\Xinfutong\Infrastructure\ApprovalRequest;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;

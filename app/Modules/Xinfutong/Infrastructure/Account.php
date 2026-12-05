@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Models;
+namespace App\Modules\Xinfutong\Infrastructure;
 
-use App\Modules\Domains\Xinfutong\Database\Factories\AccountFactory;
+use App\Modules\Xinfutong\Infrastructure\Factories\AccountFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
