@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Base\Logging\Services;
+namespace App\Modules\Base\Application;
 
-use App\Modules\Domains\Base\Logging\Enums\LogLevel;
-use App\Modules\Domains\Base\Logging\Models\BusinessLog;
-use App\Modules\Domains\Base\Logging\Models\RequestLog;
+use App\Modules\Base\Domain\LogLevel;
+use App\Modules\Base\Infrastructure\BusinessLog;
+use App\Modules\Base\Infrastructure\RequestLog;
 
 /**
  * 日志服务

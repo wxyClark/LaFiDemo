@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Base\Logging\Database\Factories;
+namespace App\Modules\Base\Infrastructure\Factories;
 
-use App\Modules\Domains\Base\Logging\Models\BusinessLog;
+use App\Modules\Base\Infrastructure\BusinessLog;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class BusinessLogFactory extends Factory

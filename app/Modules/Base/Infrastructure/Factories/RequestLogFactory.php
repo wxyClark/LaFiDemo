@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Base\Logging\Database\Factories;
+namespace App\Modules\Base\Infrastructure\Factories;
 
-use App\Modules\Domains\Base\Logging\Models\RequestLog;
+use App\Modules\Base\Infrastructure\RequestLog;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class RequestLogFactory extends Factory
