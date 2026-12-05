@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ApiEnvironmentResource\Pages;
-use App\Modules\Domains\ApiTesting\Models\ApiEnvironment;
+use App\Modules\ApiTesting\Infrastructure\ApiEnvironment;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;
