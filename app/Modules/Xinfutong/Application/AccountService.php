@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Services;
+namespace App\Modules\Xinfutong\Application;
 
-use App\Modules\Domains\Xinfutong\Contracts\AccountRepositoryInterface;
-use App\Modules\Domains\Xinfutong\Contracts\AccountServiceInterface;
-use App\Modules\Domains\Xinfutong\Models\Account;
 use App\Modules\Infrastructure\Services\BaseService;
+use App\Modules\Xinfutong\Infrastructure\Account;
 use Illuminate\Database\Eloquent\Collection;
 
 class AccountService extends BaseService implements AccountServiceInterface

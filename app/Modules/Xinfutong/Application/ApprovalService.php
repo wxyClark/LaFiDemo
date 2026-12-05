@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Services;
+namespace App\Modules\Xinfutong\Application;
 
-use App\Modules\Domains\Xinfutong\Contracts\ApprovalRepositoryInterface;
-use App\Modules\Domains\Xinfutong\Contracts\ApprovalServiceInterface;
-use App\Modules\Domains\Xinfutong\Models\ApprovalRequest;
 use App\Modules\Infrastructure\Services\BaseService;
+use App\Modules\Xinfutong\Infrastructure\ApprovalRequest;
 
 class ApprovalService extends BaseService implements ApprovalServiceInterface
 {

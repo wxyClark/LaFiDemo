@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Services;
+namespace App\Modules\Xinfutong\Application;
 
-use App\Modules\Domains\Xinfutong\Contracts\SyncRepositoryInterface;
-use App\Modules\Domains\Xinfutong\Contracts\SyncServiceInterface;
-use App\Modules\Domains\Xinfutong\Models\SyncLog;
 use App\Modules\Infrastructure\Services\BaseService;
+use App\Modules\Xinfutong\Infrastructure\SyncLog;
 
 class SyncService extends BaseService implements SyncServiceInterface
 {

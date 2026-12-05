@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\XinfutongAccountResource\Pages;
-use App\Modules\Domains\Xinfutong\Models\Account;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
+use App\Modules\Xinfutong\Infrastructure\Account;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;

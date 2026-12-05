@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Database\Factories;
+namespace App\Modules\Xinfutong\Infrastructure\Factories;
 
-use App\Modules\Domains\Xinfutong\Enums\SyncStatus;
-use App\Modules\Domains\Xinfutong\Models\SyncLog;
+use App\Modules\Xinfutong\Domain\SyncStatus;
+use App\Modules\Xinfutong\Infrastructure\SyncLog;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SyncLogFactory extends Factory

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Database\Factories;
+namespace App\Modules\Xinfutong\Infrastructure\Factories;
 
-use App\Modules\Domains\Xinfutong\Enums\ApprovalStatus;
-use App\Modules\Domains\Xinfutong\Models\ApprovalRequest;
+use App\Modules\Xinfutong\Domain\ApprovalStatus;
+use App\Modules\Xinfutong\Infrastructure\ApprovalRequest;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ApprovalRequestFactory extends Factory

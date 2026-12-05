@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Models;
+namespace App\Modules\Xinfutong\Infrastructure;
 
-use App\Modules\Domains\Xinfutong\Database\Factories\EmployeeFactory;
-use App\Modules\Domains\Xinfutong\Enums\EmployeeStatus;
+use App\Modules\Xinfutong\Domain\EmployeeStatus;
+use App\Modules\Xinfutong\Infrastructure\Factories\EmployeeFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

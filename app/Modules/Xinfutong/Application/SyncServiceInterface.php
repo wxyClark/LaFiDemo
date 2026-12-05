@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Contracts;
+namespace App\Modules\Xinfutong\Application;
 
-use App\Modules\Domains\Xinfutong\Models\SyncLog;
+use App\Modules\Xinfutong\Infrastructure\SyncLog;
 
 /**
  * 同步服务接口

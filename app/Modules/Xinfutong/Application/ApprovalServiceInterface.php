@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Contracts;
+namespace App\Modules\Xinfutong\Application;
 
-use App\Modules\Domains\Xinfutong\Models\ApprovalRequest;
+use App\Modules\Xinfutong\Infrastructure\ApprovalRequest;
 
 /**
  * 审批服务接口
