@@ -36,7 +36,7 @@ Route
 ## 3. Service / 用例的复用与定时任务调用
 
 - 以业务动作命名 Application 用例（如 `PlaceOrder`、`RebuildInventoryProjection`），每个类聚焦单一用例。模块内可共享的应用级协作逻辑放在该模块 `Application/Services`、`Application/Support` 或明确职责的领域服务中；不要创建不断膨胀的 `CommonService`、`Helper`。
-- 多个模块确实共用且稳定、与具体业务无关的基础能力，放入 `app/Modules/Shared`（Shared Kernel），例如 Money、Clock、ID、通用结果类型。Shared 不得依赖业务模块，也不得成为跨模块业务逻辑或随手放置代码的杂物箱。仅一个模块使用的代码留在该模块；跨模块业务协作由发起用例调用目标模块公开接口，不把业务规则搬进 Shared。
+- 多个模块确实共用且稳定、与具体业务无关的基础能力，放入 `app/Modules/Infrastructure`（Shared Kernel；位置说明见 ADR-0002 c，`app/Modules/Shared` 系早期命名），例如 Money、Clock、ID、通用结果类型。Shared 不得依赖业务模块，也不得成为跨模块业务逻辑或随手放置代码的杂物箱。仅一个模块使用的代码留在该模块；跨模块业务协作由发起用例调用目标模块公开接口，不把业务规则搬进 Shared。
 - 用例应可脱离 HTTP 入口直接调用。其公开方法使用明确类型的参数（优先不可变 DTO/值对象）和明确返回类型；不得要求 `Request`、`FormRequest`、Session、全局租户状态或 Filament 对象。Artisan Command / Scheduler 负责解析命令选项、建立可信执行者/租户上下文并构造用例输入，再调用同一 Application 用例。
 - 参数职责要清晰：入口负责协议解析和基本格式校验；DTO/值对象负责格式化后的约束；用例负责权限上下文、业务前置条件、不变量、幂等与事务。避免在入口和 Service 重复实现一套不一致的业务参数处理，也不能因供 cron 调用而省略服务端验证。
 - 定时刷数必须支持明确的租户/范围、`dry-run`（适用时）、批次大小、断点/游标和幂等策略；显式记录操作者或系统来源、request/correlation ID、进度及失败摘要。默认不得无界全量扫描或静默跳过错误。批次之间可恢复，重跑不会产生重复副作用。
