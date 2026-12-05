@@ -1,11 +1,11 @@
 <?php
 
-use App\Modules\Domains\ApiTesting\Models\ApiEnvironment;
-use App\Modules\Domains\ApiTesting\Models\ApiFunction;
-use App\Modules\Domains\ApiTesting\Models\ApiInterface;
-use App\Modules\Domains\ApiTesting\Models\ApiModule;
-use App\Modules\Domains\ApiTesting\Services\ApiEnvironmentQueryService;
-use App\Modules\Domains\ApiTesting\Services\ApiInterfaceQueryService;
+use App\Modules\ApiTesting\Application\ApiEnvironmentQueryService;
+use App\Modules\ApiTesting\Application\ApiInterfaceQueryService;
+use App\Modules\ApiTesting\Infrastructure\ApiEnvironment;
+use App\Modules\ApiTesting\Infrastructure\ApiFunction;
+use App\Modules\ApiTesting\Infrastructure\ApiInterface;
+use App\Modules\ApiTesting\Infrastructure\ApiModule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);

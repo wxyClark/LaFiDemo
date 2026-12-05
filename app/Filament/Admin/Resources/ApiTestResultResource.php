@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ApiTestResultResource\Pages;
-use App\Modules\Domains\ApiTesting\Enums\TestStatus;
-use App\Modules\Domains\ApiTesting\Models\ApiTestResult;
+use App\Modules\ApiTesting\Domain\TestStatus;
+use App\Modules\ApiTesting\Infrastructure\ApiTestResult;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

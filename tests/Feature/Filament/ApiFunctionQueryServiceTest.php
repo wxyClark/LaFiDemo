@@ -1,8 +1,8 @@
 <?php
 
-use App\Modules\Domains\ApiTesting\Models\ApiFunction;
-use App\Modules\Domains\ApiTesting\Models\ApiModule;
-use App\Modules\Domains\ApiTesting\Services\ApiFunctionQueryService;
+use App\Modules\ApiTesting\Application\ApiFunctionQueryService;
+use App\Modules\ApiTesting\Infrastructure\ApiFunction;
+use App\Modules\ApiTesting\Infrastructure\ApiModule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
