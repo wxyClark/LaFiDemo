@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Address\Enums;
+namespace App\Modules\Address\Domain;
 
 enum AddressLevel: string
 {
