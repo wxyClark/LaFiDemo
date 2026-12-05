@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Base\Logging\Models;
+namespace App\Modules\Base\Infrastructure;
 
 use App\Modules\Domains\Auth\Models\Admin;
 use Illuminate\Database\Eloquent\Model;

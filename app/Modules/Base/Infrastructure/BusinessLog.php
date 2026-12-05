@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Base\Logging\Models;
+namespace App\Modules\Base\Infrastructure;
 
-use App\Modules\Domains\Base\Logging\Database\Factories\BusinessLogFactory;
-use App\Modules\Domains\Base\Logging\Enums\LogLevel;
+use App\Modules\Base\Domain\LogLevel;
+use App\Modules\Base\Infrastructure\Factories\BusinessLogFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
