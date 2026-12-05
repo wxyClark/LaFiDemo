@@ -1,7 +1,8 @@
 <?php
 
-use App\Modules\Domains\Address\Models\Address;
+use App\Modules\Address\Infrastructure\Address;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 uses(RefreshDatabase::class);
 
@@ -12,6 +13,7 @@ uses(RefreshDatabase::class);
  * （ADR-0002 §3 锁① / §3.2 阶段 2：纯命名空间移动，逻辑不动）。
  */
 test('open addresses index returns addresses', function (): void {
+    /** @var TestCase $this */
     Address::create(['code' => 'CN', 'name' => '中国', 'level' => 'country']);
 
     $this->getJson('/open/addresses')
@@ -20,6 +22,7 @@ test('open addresses index returns addresses', function (): void {
 });
 
 test('open addresses children filters by parent', function (): void {
+    /** @var TestCase $this */
     $parent = Address::create(['code' => 'CN', 'name' => '中国', 'level' => 'country']);
     Address::create(['code' => 'CN-BJ', 'name' => '北京', 'parent_id' => $parent->id, 'level' => 'province']);
 
@@ -29,5 +32,6 @@ test('open addresses children filters by parent', function (): void {
 });
 
 test('public-address page renders', function (): void {
+    /** @var TestCase $this */
     $this->get('/public-address')->assertOk();
 });
