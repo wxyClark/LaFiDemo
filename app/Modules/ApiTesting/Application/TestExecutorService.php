@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\ApiTesting\Services;
+namespace App\Modules\ApiTesting\Application;
 
-use App\Modules\Domains\ApiTesting\Enums\TestStatus;
-use App\Modules\Domains\ApiTesting\Models\ApiEnvironment;
-use App\Modules\Domains\ApiTesting\Models\ApiInterface;
-use App\Modules\Domains\ApiTesting\Models\ApiTestBatch;
-use App\Modules\Domains\ApiTesting\Models\ApiTestCase;
-use App\Modules\Domains\ApiTesting\Models\ApiTestResult;
+use App\Modules\ApiTesting\Domain\TestStatus;
+use App\Modules\ApiTesting\Infrastructure\ApiEnvironment;
+use App\Modules\ApiTesting\Infrastructure\ApiInterface;
+use App\Modules\ApiTesting\Infrastructure\ApiTestBatch;
+use App\Modules\ApiTesting\Infrastructure\ApiTestCase;
+use App\Modules\ApiTesting\Infrastructure\ApiTestResult;
 use GuzzleHttp\Cookie\CookieJar;
 use Illuminate\Support\Facades\Http;
 
