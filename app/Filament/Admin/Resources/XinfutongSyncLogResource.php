@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\XinfutongSyncLogResource\Pages;
-use App\Modules\Domains\Xinfutong\Enums\SyncStatus;
-use App\Modules\Domains\Xinfutong\Models\SyncLog;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
+use App\Modules\Xinfutong\Domain\SyncStatus;
+use App\Modules\Xinfutong\Infrastructure\SyncLog;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Resources\Resource;

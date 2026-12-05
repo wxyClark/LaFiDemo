@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ApiInterfaceResource\Pages;
-use App\Modules\Domains\ApiTesting\Enums\HttpMethod;
-use App\Modules\Domains\ApiTesting\Models\ApiFunction;
-use App\Modules\Domains\ApiTesting\Models\ApiInterface;
+use App\Modules\ApiTesting\Application\ApiFunctionQueryService;
+use App\Modules\ApiTesting\Domain\HttpMethod;
+use App\Modules\ApiTesting\Infrastructure\ApiInterface;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;
@@ -50,8 +50,7 @@ class ApiInterfaceResource extends Resource
                     ->schema([
                         Forms\Components\Select::make('function_id')
                             ->label('所属功能')
-                            ->options(fn () => ApiFunction::with('module')->get()
-                                ->mapWithKeys(fn ($f) => [$f->id => $f->module->name.' > '.$f->name]))
+                            ->options(fn () => app(ApiFunctionQueryService::class)->optionsWithModule())
                             ->required()
                             ->searchable()
                             ->preload(),
@@ -156,7 +155,7 @@ class ApiInterfaceResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('function_id')
                     ->label('功能')
-                    ->options(fn () => ApiFunction::pluck('name', 'id')),
+                    ->options(fn () => app(ApiFunctionQueryService::class)->nameIdOptions()),
 
                 Tables\Filters\SelectFilter::make('method')
                     ->label('请求方法')

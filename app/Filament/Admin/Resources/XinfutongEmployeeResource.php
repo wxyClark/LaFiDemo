@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\XinfutongEmployeeResource\Pages;
-use App\Modules\Domains\Xinfutong\Enums\EmployeeStatus;
-use App\Modules\Domains\Xinfutong\Models\Employee;
-use App\Modules\Domains\Xinfutong\Services\XinfutongService;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
+use App\Modules\Xinfutong\Application\XinfutongService;
+use App\Modules\Xinfutong\Domain\EmployeeStatus;
+use App\Modules\Xinfutong\Infrastructure\Employee;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;
