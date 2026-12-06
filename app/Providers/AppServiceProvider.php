@@ -2,14 +2,12 @@
 
 namespace App\Providers;
 
+use App\Modules\Auth\Infrastructure\AdminRepository;
+use App\Modules\Auth\Infrastructure\AdminRepositoryInterface;
 use App\Modules\Catalog\Application\ProductPolicy;
 use App\Modules\Catalog\Application\VariantPolicy;
 use App\Modules\Catalog\Infrastructure\ProductVariant;
-use App\Modules\Domains\Auth\Repositories\AdminRepository;
-use App\Modules\Domains\Auth\Repositories\AdminRepositoryInterface;
 use App\Modules\Domains\Catalog\Models\Product;
-use App\Modules\Domains\User\Repositories\CustomerRepository;
-use App\Modules\Domains\User\Repositories\CustomerRepositoryInterface;
 use App\Modules\Inventory\Application\StockLedgerPolicy;
 use App\Modules\Inventory\Application\StockPolicy;
 use App\Modules\Inventory\Infrastructure\Stock;
@@ -17,6 +15,8 @@ use App\Modules\Inventory\Infrastructure\StockLedger;
 use App\Modules\Tenancy\Application\CurrentTenant;
 use App\Modules\Tenancy\Application\TenantPolicy;
 use App\Modules\Tenancy\Domain\Tenant;
+use App\Modules\User\Infrastructure\CustomerRepository;
+use App\Modules\User\Infrastructure\CustomerRepositoryInterface;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Domains\Notification\Listeners;
 
-use App\Modules\Domains\Auth\Models\Admin;
+use App\Modules\Auth\Infrastructure\Admin;
 use App\Modules\Domains\Notification\Events\OrderStatusChanged;
 use App\Modules\Domains\Notification\Models\AdminNotification;
 

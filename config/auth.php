@@ -1,8 +1,8 @@
 <?php
 
 use App\Models\User;
-use App\Modules\Domains\Auth\Models\Admin;
-use App\Modules\Domains\User\Models\Customer;
+use App\Modules\Auth\Infrastructure\Admin;
+use App\Modules\User\Infrastructure\Customer;
 
 return [
 

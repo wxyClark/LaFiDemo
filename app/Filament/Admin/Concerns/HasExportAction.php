@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Admin\Concerns;
 
-use App\Modules\Domains\Auth\Models\Admin;
+use App\Modules\Auth\Infrastructure\Admin;
 use App\Modules\Exports\QueryExport;
 use App\Modules\Jobs\ExportDataJob;
 use Filament\Actions\Action;

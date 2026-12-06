@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Modules\Domains\Auth\Http\Controllers\AuthController;
+use App\Modules\Auth\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
