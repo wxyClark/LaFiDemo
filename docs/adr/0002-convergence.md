@@ -89,7 +89,10 @@ app/Modules/
 ## 2. 架构测试的当前可执行范围（本方案先决）
 
 - **立即硬拦（意图口径）**：`app/Modules/**` 业务代码不得 `use` 其他**四层**域模块 `Infrastructure\`。当前无违规、**无白名单**。→ `tests/Architecture/CrossModuleDependencyTest.php` 已按此实现。
-- **结构性引用不作违规**：Filament `$model` 绑定、组合根 `Gate::policy` 注册属声明式/结构性引用，非跨模块业务越权（ADR-0001 §h 约束的是业务动作；现有 Filament 资源动作已调用 Application 用例），故不在业务边界范围。
+- **结构性引用不作违规**（单点记全，便于后续查阅）：ADR-0001 §h 约束的是业务动作，以下非业务动作：
+  - Filament `$model` 绑定、组合根 `Gate::policy` 注册（声明式/结构性）；
+  - **导入方自身属 `Infrastructure/` 层**（Eloquent 关联 `belongsTo`/`hasMany`、`newFactory()`/`::factory()`）—— 属数据映射，非业务动作。
+  - 故 `Infrastructure/` 层导入方豁免；业务动作层（`Application/`/`Domain/`/`Http/`）直取其他四层模块 `Infrastructure\` 仍阻断。
 - **暂不硬拦（遗留债）**：扁平模块 `Domains/*`、`CrossSell/*` 的 `Models\` 跨子域 use，以及跨容器（如 `Catalog ↔ Domains\Catalog`）。这些在收敛前**不 fail 测试**，记录在收敛清单逐步缩减；待收敛后再纳入 no-growth 快照守卫。
 
 > ⚠️ 评审要点：是否同意「结构性引用（Filament `$model`/组合根 Policy）不作为违规、只守业务模块边界」？若要求字面严格执行 §e，则需一次侵入性 Filament 重构（`$model` 无法在不重写资源前提下避开模型类引用），风险高、收益低。
