@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Repositories;
-
-use App\Modules\Domains\Auth\Models\Admin;
+namespace App\Modules\Auth\Infrastructure;
 
 interface AdminRepositoryInterface
 {

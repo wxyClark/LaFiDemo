@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Http\Controllers;
+namespace App\Modules\Auth\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Domains\Auth\Http\Requests\LoginRequest;
-use App\Modules\Domains\Auth\Http\Requests\RegisterRequest;
-use App\Modules\Domains\Auth\Http\Resources\AdminResource;
-use App\Modules\Domains\Auth\Services\AuthService;
+use App\Modules\Auth\Application\AuthService;
+use App\Modules\Auth\Http\Requests\LoginRequest;
+use App\Modules\Auth\Http\Requests\RegisterRequest;
+use App\Modules\Auth\Http\Resources\AdminResource;
 use App\Modules\Infrastructure\Support\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

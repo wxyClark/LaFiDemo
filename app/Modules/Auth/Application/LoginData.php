@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Data;
+namespace App\Modules\Auth\Application;
 
 use Illuminate\Contracts\Support\Arrayable;
 

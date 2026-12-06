@@ -2,11 +2,11 @@
 
 namespace App\Providers;
 
+use App\Modules\Auth\Infrastructure\AdminRepository;
+use App\Modules\Auth\Infrastructure\AdminRepositoryInterface;
 use App\Modules\Catalog\Application\ProductPolicy;
 use App\Modules\Catalog\Application\VariantPolicy;
 use App\Modules\Catalog\Infrastructure\ProductVariant;
-use App\Modules\Domains\Auth\Repositories\AdminRepository;
-use App\Modules\Domains\Auth\Repositories\AdminRepositoryInterface;
 use App\Modules\Domains\Catalog\Models\Product;
 use App\Modules\Domains\User\Repositories\CustomerRepository;
 use App\Modules\Domains\User\Repositories\CustomerRepositoryInterface;

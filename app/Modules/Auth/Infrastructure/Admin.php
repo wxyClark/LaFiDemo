@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Models;
+namespace App\Modules\Auth\Infrastructure;
 
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;

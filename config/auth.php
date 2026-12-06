@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\Modules\Domains\Auth\Models\Admin;
+use App\Modules\Auth\Infrastructure\Admin;
 use App\Modules\Domains\User\Models\Customer;
 
 return [

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Http\Requests;
+namespace App\Modules\Auth\Http\Requests;
 
-use App\Modules\Domains\Auth\Models\Admin;
+use App\Modules\Auth\Infrastructure\Admin;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterRequest extends FormRequest

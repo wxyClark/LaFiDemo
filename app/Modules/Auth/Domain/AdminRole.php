@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Enums;
+namespace App\Modules\Auth\Domain;
 
 enum AdminRole: string
 {

@@ -2,14 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Services;
+namespace App\Modules\Auth\Application;
 
-use App\Modules\Domains\Auth\Data\AuthResult;
-use App\Modules\Domains\Auth\Data\LoginData;
-use App\Modules\Domains\Auth\Data\RegisterData;
-use App\Modules\Domains\Auth\Events\AdminRegistered;
-use App\Modules\Domains\Auth\Models\Admin;
-use App\Modules\Domains\Auth\Repositories\AdminRepositoryInterface;
+use App\Modules\Auth\Infrastructure\Admin;
+use App\Modules\Auth\Infrastructure\AdminRepositoryInterface;
 use App\Modules\Infrastructure\Services\BaseService;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;

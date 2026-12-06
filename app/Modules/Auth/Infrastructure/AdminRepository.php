@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Repositories;
+namespace App\Modules\Auth\Infrastructure;
 
-use App\Modules\Domains\Auth\Models\Admin;
 use App\Modules\Infrastructure\Repositories\Eloquent\BaseRepository;
 
 class AdminRepository extends BaseRepository implements AdminRepositoryInterface

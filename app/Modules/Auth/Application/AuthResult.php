@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Auth\Data;
+namespace App\Modules\Auth\Application;
 
-use App\Modules\Domains\Auth\Models\Admin;
+use App\Modules\Auth\Infrastructure\Admin;
 use Illuminate\Contracts\Support\Arrayable;
 
 readonly class AuthResult implements Arrayable
