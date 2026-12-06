@@ -1,8 +1,8 @@
 <?php
 
 use App\Models\User;
-use App\Modules\Domains\Cart\Models\Cart;
-use App\Modules\Domains\Cart\Services\CartService;
+use App\Modules\Cart\Application\CartService;
+use App\Modules\Cart\Infrastructure\Cart;
 use App\Modules\Domains\Catalog\Database\Factories\ProductFactory;
 use App\Modules\Domains\Catalog\Database\Factories\SkuFactory;
 use App\Modules\Domains\Catalog\Enums\ProductType;

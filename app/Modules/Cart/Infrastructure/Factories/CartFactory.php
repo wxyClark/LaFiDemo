@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Cart\Database\Factories;
+namespace App\Modules\Cart\Infrastructure\Factories;
 
-use App\Modules\Domains\Cart\Models\Cart;
+use App\Modules\Cart\Infrastructure\Cart;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CartFactory extends Factory

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Domains\Order\Services;
 
-use App\Modules\Domains\Cart\Models\Cart;
-use App\Modules\Domains\Cart\Services\CartService;
+use App\Modules\Cart\Application\CartService;
+use App\Modules\Cart\Infrastructure\Cart;
 use App\Modules\Domains\Catalog\Enums\ProductType;
 use App\Modules\Domains\Catalog\Models\Sku;
 use App\Modules\Domains\Order\Enums\OrderStatus;

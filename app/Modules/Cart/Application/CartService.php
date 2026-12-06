@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Cart\Services;
+namespace App\Modules\Cart\Application;
 
-use App\Modules\Domains\Cart\Models\Cart;
-use App\Modules\Domains\Cart\Models\CartItem;
+use App\Modules\Cart\Infrastructure\Cart;
+use App\Modules\Cart\Infrastructure\CartItem;
 use App\Modules\Domains\Catalog\Models\Sku;
 use Illuminate\Database\Eloquent\Collection;
 
