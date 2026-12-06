@@ -6,11 +6,13 @@ namespace App\Modules\Cart\Application;
 
 use App\Modules\Cart\Infrastructure\Cart;
 use App\Modules\Cart\Infrastructure\CartItem;
-use App\Modules\Catalog\Infrastructure\Sku;
+use App\Modules\Catalog\Application\SkuQueries;
 use Illuminate\Database\Eloquent\Collection;
 
 class CartService
 {
+    public function __construct(private readonly SkuQueries $queries) {}
+
     public function forUser(int $userId): Cart
     {
         return Cart::firstOrCreate(['user_id' => $userId]);
@@ -22,7 +24,7 @@ class CartService
             throw new \InvalidArgumentException('数量必须大于 0');
         }
 
-        $sku = Sku::findOrFail($skuId);
+        $sku = $this->queries->findOrFail($skuId);
         if ($sku->stock < $qty) {
             throw new \RuntimeException("SKU #{$skuId} 库存不足");
         }

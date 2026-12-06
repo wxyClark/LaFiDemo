@@ -6,8 +6,9 @@ namespace App\Modules\Order\Application;
 
 use App\Modules\Cart\Application\CartService;
 use App\Modules\Cart\Infrastructure\Cart;
+use App\Modules\Catalog\Application\AdjustSkuStock;
+use App\Modules\Catalog\Application\SkuQueries;
 use App\Modules\Catalog\Domain\ProductType;
-use App\Modules\Catalog\Infrastructure\Sku;
 use App\Modules\Order\Domain\OrderStatus;
 use App\Modules\Order\Infrastructure\Order;
 use App\Modules\Order\Infrastructure\OrderItem;
@@ -18,6 +19,8 @@ class OrderService
 {
     public function __construct(
         private readonly CartService $cartService,
+        private readonly SkuQueries $queries,
+        private readonly AdjustSkuStock $stock,
     ) {}
 
     public function checkout(Cart $cart): Order
@@ -40,13 +43,13 @@ class OrderService
             $order->save();
 
             foreach ($items as $item) {
-                $sku = Sku::lockForUpdate()->findOrFail($item->sku_id);
+                $sku = $this->queries->lockForUpdateOrFail($item->sku_id);
 
                 if ($sku->stock < $item->qty) {
                     throw new \RuntimeException("SKU #{$sku->id} 库存不足");
                 }
 
-                $sku->decrementStock($item->qty);
+                $this->stock->decrement($sku->id, $item->qty);
 
                 $subtotal = (float) $sku->price * $item->qty;
                 $goodsAmount += $subtotal;
@@ -54,7 +57,7 @@ class OrderService
                 $row = new OrderItem;
                 $row->order_id = $order->id;
                 $row->sku_id = $sku->id;
-                $row->product_id = $sku->product_id;
+                $row->product_id = $sku->productId;
                 $row->qty = $item->qty;
                 $row->unit_price = $sku->price;
                 $row->subtotal = $subtotal;
