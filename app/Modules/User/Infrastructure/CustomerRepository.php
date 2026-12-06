@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\User\Repositories;
+namespace App\Modules\User\Infrastructure;
 
-use App\Modules\Domains\User\Models\Customer;
 use App\Modules\Infrastructure\Repositories\Eloquent\BaseRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
 

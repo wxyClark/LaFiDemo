@@ -2,16 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\User\Services;
+namespace App\Modules\User\Application;
 
-use App\Modules\Domains\User\Data\CustomerCreateData;
-use App\Modules\Domains\User\Data\CustomerUpdateData;
-use App\Modules\Domains\User\Events\CustomerDeleted;
-use App\Modules\Domains\User\Events\CustomerRegistered;
-use App\Modules\Domains\User\Events\CustomerUpdated;
-use App\Modules\Domains\User\Models\Customer;
-use App\Modules\Domains\User\Repositories\CustomerRepositoryInterface;
 use App\Modules\Infrastructure\Services\BaseService;
+use App\Modules\User\Infrastructure\Customer;
+use App\Modules\User\Infrastructure\CustomerRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\ValidationException;
 

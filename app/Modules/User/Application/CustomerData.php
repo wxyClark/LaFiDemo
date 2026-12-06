@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\User\Data;
+namespace App\Modules\User\Application;
 
-use App\Modules\Domains\User\Models\Customer;
+use App\Modules\User\Infrastructure\Customer;
 use Illuminate\Contracts\Support\Arrayable;
 
 readonly class CustomerData implements Arrayable

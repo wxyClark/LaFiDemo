@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\User\Data;
+namespace App\Modules\User\Application;
 
 use Illuminate\Contracts\Support\Arrayable;
 

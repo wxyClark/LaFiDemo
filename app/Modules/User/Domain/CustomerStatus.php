@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\User\Enums;
+namespace App\Modules\User\Domain;
 
 enum CustomerStatus: string
 {

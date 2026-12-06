@@ -1,7 +1,7 @@
 <?php
 
 use App\Modules\Auth\Infrastructure\Admin;
-use App\Modules\Domains\User\Models\Customer;
+use App\Modules\User\Infrastructure\Customer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

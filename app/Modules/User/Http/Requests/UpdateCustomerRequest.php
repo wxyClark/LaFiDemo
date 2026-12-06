@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\User\Http\Requests;
+namespace App\Modules\User\Http\Requests;
 
-use App\Modules\Domains\User\Models\Customer;
+use App\Modules\User\Infrastructure\Customer;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCustomerRequest extends FormRequest

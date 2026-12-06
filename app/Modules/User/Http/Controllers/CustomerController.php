@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\User\Http\Controllers;
+namespace App\Modules\User\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Domains\User\Http\Requests\StoreCustomerRequest;
-use App\Modules\Domains\User\Http\Requests\UpdateCustomerRequest;
-use App\Modules\Domains\User\Http\Resources\CustomerResource;
-use App\Modules\Domains\User\Models\Customer;
-use App\Modules\Domains\User\Services\CustomerService;
 use App\Modules\Infrastructure\Support\Traits\ApiResponse;
+use App\Modules\User\Application\CustomerService;
+use App\Modules\User\Http\Requests\StoreCustomerRequest;
+use App\Modules\User\Http\Requests\UpdateCustomerRequest;
+use App\Modules\User\Http\Resources\CustomerResource;
+use App\Modules\User\Infrastructure\Customer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
