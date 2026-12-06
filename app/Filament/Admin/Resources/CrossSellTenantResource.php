@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\CrossSellTenantResource\Pages;
-use App\Modules\CrossSell\Tenant\Enums\TenantPlan;
-use App\Modules\CrossSell\Tenant\Enums\TenantStatus;
-use App\Modules\CrossSell\Tenant\Models\Tenant;
+use App\Modules\CrossSell\Domain\TenantPlan;
+use App\Modules\CrossSell\Domain\TenantStatus;
+use App\Modules\CrossSell\Infrastructure\Tenant;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

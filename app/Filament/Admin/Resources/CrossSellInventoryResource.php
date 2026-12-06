@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\CrossSellInventoryResource\Pages;
-use App\Modules\CrossSell\Product\Models\SKU;
-use App\Modules\CrossSell\Warehouse\Models\Inventory;
-use App\Modules\CrossSell\Warehouse\Models\Warehouse;
+use App\Modules\CrossSell\Infrastructure\Inventory;
+use App\Modules\CrossSell\Infrastructure\SKU;
+use App\Modules\CrossSell\Infrastructure\Warehouse;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

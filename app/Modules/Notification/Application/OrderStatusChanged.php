@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Notification\Application;
 
-use App\Modules\CrossSell\Order\Models\Order;
+use App\Modules\CrossSell\Infrastructure\Order;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 

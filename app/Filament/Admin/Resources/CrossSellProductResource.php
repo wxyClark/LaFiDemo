@@ -6,9 +6,9 @@ namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\CrossSellProductResource\Pages;
 use App\Filament\Admin\Resources\CrossSellProductResource\ProductExporter;
-use App\Modules\CrossSell\Product\Enums\ProductStatus;
-use App\Modules\CrossSell\Product\Models\Product;
-use App\Modules\CrossSell\Product\Models\ProductCategory;
+use App\Modules\CrossSell\Domain\ProductStatus;
+use App\Modules\CrossSell\Infrastructure\Product;
+use App\Modules\CrossSell\Infrastructure\ProductCategory;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

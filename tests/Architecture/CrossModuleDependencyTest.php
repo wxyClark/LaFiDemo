@@ -39,7 +39,7 @@ const LEGACY_INFRASTRUCTURE_REFS = [
     'app/Modules/Order/Infrastructure/Factories/OrderItemFactory.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
     'app/Modules/Order/Application/OrderService.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
     'app/Modules/Notification/Application/SendLowStockNotification.php 依赖 App\Modules\Catalog\Infrastructure\Product（Infrastructure）',
-    'app/Modules/CrossSell/Product/Models/ProductBundle.php 依赖 App\Modules\Catalog\Infrastructure\Factories\ProductBundleFactory（Infrastructure）',
+    'app/Modules/CrossSell/Infrastructure/ProductBundle.php 依赖 App\Modules\Catalog\Infrastructure\Factories\ProductBundleFactory（Infrastructure）',
 ];
 
 /**

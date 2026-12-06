@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Admin\Resources\CrossSellProductResource;
 
-use App\Modules\CrossSell\Product\Models\Product;
+use App\Modules\CrossSell\Infrastructure\Product;
 use Filament\Actions\Exports\ExportColumn;
 use Filament\Actions\Exports\Exporter;
 use Filament\Actions\Exports\Models\Export;
