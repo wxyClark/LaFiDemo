@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ApiInterfaceResource\Pages;
-use App\Modules\Domains\ApiTesting\Enums\HttpMethod;
-use App\Modules\Domains\ApiTesting\Models\ApiInterface;
-use App\Modules\Domains\ApiTesting\Services\ApiFunctionQueryService;
+use App\Modules\ApiTesting\Application\ApiFunctionQueryService;
+use App\Modules\ApiTesting\Domain\HttpMethod;
+use App\Modules\ApiTesting\Infrastructure\ApiInterface;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

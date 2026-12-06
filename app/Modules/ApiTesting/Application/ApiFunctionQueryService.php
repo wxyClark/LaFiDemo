@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\ApiTesting\Services;
+namespace App\Modules\ApiTesting\Application;
 
-use App\Modules\Domains\ApiTesting\Models\ApiFunction;
+use App\Modules\ApiTesting\Infrastructure\ApiFunction;
 use Illuminate\Support\Collection;
 
 /**

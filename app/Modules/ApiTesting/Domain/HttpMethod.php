@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\ApiTesting\Enums;
+namespace App\Modules\ApiTesting\Domain;
 
 enum HttpMethod: string
 {

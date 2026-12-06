@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ApiTestCaseResource\Pages;
-use App\Modules\Domains\ApiTesting\Models\ApiTestCase;
-use App\Modules\Domains\ApiTesting\Services\ApiEnvironmentQueryService;
-use App\Modules\Domains\ApiTesting\Services\ApiInterfaceQueryService;
-use App\Modules\Domains\ApiTesting\Services\TestExecutorService;
+use App\Modules\ApiTesting\Application\ApiEnvironmentQueryService;
+use App\Modules\ApiTesting\Application\ApiInterfaceQueryService;
+use App\Modules\ApiTesting\Application\TestExecutorService;
+use App\Modules\ApiTesting\Infrastructure\ApiTestCase;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;
