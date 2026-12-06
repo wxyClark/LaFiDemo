@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\AdminNotificationResource\Pages;
-use App\Modules\Domains\Notification\Models\AdminNotification;
+use App\Modules\Notification\Infrastructure\AdminNotification;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Infolists;

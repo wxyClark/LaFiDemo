@@ -6,7 +6,7 @@ namespace App\Modules\CrossSell\Warehouse\Models;
 
 use App\Modules\CrossSell\Product\Models\SKU;
 use App\Modules\CrossSell\Tenant\Models\Tenant;
-use App\Modules\Domains\Notification\Events\LowStockDetected;
+use App\Modules\Notification\Application\LowStockDetected;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

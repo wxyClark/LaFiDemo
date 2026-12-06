@@ -8,7 +8,7 @@ use App\Modules\CrossSell\Fulfillment\Models\Shipment;
 use App\Modules\CrossSell\Order\Enums\OrderStatus;
 use App\Modules\CrossSell\Tenant\Models\Tenant;
 use App\Modules\CrossSell\Warehouse\Enums\PlatformType;
-use App\Modules\Domains\Notification\Events\OrderStatusChanged;
+use App\Modules\Notification\Application\OrderStatusChanged;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

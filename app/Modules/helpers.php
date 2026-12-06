@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Modules\Domains\Logging\Models\BusinessLog;
-use App\Modules\Domains\Logging\Services\LogService;
+use App\Modules\Base\Application\LogService;
+use App\Modules\Base\Infrastructure\BusinessLog;
 
 if (! function_exists('log_info')) {
     /**

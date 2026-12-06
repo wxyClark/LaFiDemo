@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\LoggingResource\Pages;
-use App\Modules\Domains\Logging\Models\RequestLog;
+use App\Modules\Base\Infrastructure\RequestLog;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

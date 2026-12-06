@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Logging\Enums;
+namespace App\Modules\Base\Domain;
 
 enum LogLevel: string
 {
