@@ -7,8 +7,8 @@ namespace App\Modules\AfterSale\Application;
 use App\Modules\AfterSale\Domain\AfterSaleStatus;
 use App\Modules\AfterSale\Domain\AfterSaleType;
 use App\Modules\AfterSale\Infrastructure\AfterSale;
+use App\Modules\Catalog\Application\AdjustSkuStock;
 use App\Modules\Catalog\Domain\ProductType;
-use App\Modules\Catalog\Infrastructure\Sku;
 use App\Modules\Order\Infrastructure\Order;
 use App\Modules\Payment\Application\PaymentService;
 use Illuminate\Support\Facades\DB;
@@ -17,6 +17,7 @@ class AfterSaleService
 {
     public function __construct(
         private readonly PaymentService $payment,
+        private readonly AdjustSkuStock $stock,
     ) {}
 
     public function request(Order $order, AfterSaleType $type, float $refundAmount): AfterSale
@@ -53,7 +54,7 @@ class AfterSaleService
             if ($afterSale->isReturn()) {
                 foreach ($order->load('items.sku')->items as $item) {
                     if ($item->sku) {
-                        Sku::where('id', $item->sku_id)->increment('stock', $item->qty);
+                        $this->stock->increment($item->sku_id, $item->qty);
                     }
                 }
             }
