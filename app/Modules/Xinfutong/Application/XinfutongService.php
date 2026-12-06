@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Services;
+namespace App\Modules\Xinfutong\Application;
 
-use App\Modules\Domains\Xinfutong\Enums\ApprovalStatus;
-use App\Modules\Domains\Xinfutong\Enums\EmployeeStatus;
-use App\Modules\Domains\Xinfutong\Enums\SyncStatus;
-use App\Modules\Domains\Xinfutong\Models\Account;
-use App\Modules\Domains\Xinfutong\Models\ApprovalRequest;
-use App\Modules\Domains\Xinfutong\Models\Employee;
-use App\Modules\Domains\Xinfutong\Models\SyncLog;
+use App\Modules\Xinfutong\Domain\ApprovalStatus;
+use App\Modules\Xinfutong\Domain\EmployeeStatus;
+use App\Modules\Xinfutong\Domain\SyncStatus;
+use App\Modules\Xinfutong\Infrastructure\Account;
+use App\Modules\Xinfutong\Infrastructure\ApprovalRequest;
+use App\Modules\Xinfutong\Infrastructure\Employee;
+use App\Modules\Xinfutong\Infrastructure\SyncLog;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;

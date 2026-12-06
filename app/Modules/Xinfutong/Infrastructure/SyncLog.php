@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Models;
+namespace App\Modules\Xinfutong\Infrastructure;
 
-use App\Modules\Domains\Xinfutong\Database\Factories\SyncLogFactory;
-use App\Modules\Domains\Xinfutong\Enums\SyncStatus;
+use App\Modules\Xinfutong\Domain\SyncStatus;
+use App\Modules\Xinfutong\Infrastructure\Factories\SyncLogFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

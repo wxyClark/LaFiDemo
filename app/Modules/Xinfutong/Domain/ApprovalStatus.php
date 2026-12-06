@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Xinfutong\Enums;
+namespace App\Modules\Xinfutong\Domain;
 
 enum ApprovalStatus: string
 {
