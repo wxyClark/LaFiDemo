@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Order\Database\Factories;
+namespace App\Modules\Order\Infrastructure\Factories;
 
 use App\Modules\Domains\Catalog\Models\Sku;
-use App\Modules\Domains\Order\Models\Order;
-use App\Modules\Domains\Order\Models\OrderItem;
+use App\Modules\Order\Infrastructure\Order;
+use App\Modules\Order\Infrastructure\OrderItem;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class OrderItemFactory extends Factory

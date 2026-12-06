@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Order\Services;
+namespace App\Modules\Order\Application;
 
 use App\Modules\Cart\Application\CartService;
 use App\Modules\Cart\Infrastructure\Cart;
 use App\Modules\Domains\Catalog\Enums\ProductType;
 use App\Modules\Domains\Catalog\Models\Sku;
-use App\Modules\Domains\Order\Enums\OrderStatus;
-use App\Modules\Domains\Order\Models\Order;
-use App\Modules\Domains\Order\Models\OrderItem;
+use App\Modules\Order\Domain\OrderStatus;
+use App\Modules\Order\Infrastructure\Order;
+use App\Modules\Order\Infrastructure\OrderItem;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 

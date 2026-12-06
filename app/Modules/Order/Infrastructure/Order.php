@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Order\Models;
+namespace App\Modules\Order\Infrastructure;
 
-use App\Modules\Domains\Order\Database\Factories\OrderFactory;
-use App\Modules\Domains\Order\Enums\OrderStatus;
+use App\Modules\Order\Domain\OrderStatus;
+use App\Modules\Order\Infrastructure\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

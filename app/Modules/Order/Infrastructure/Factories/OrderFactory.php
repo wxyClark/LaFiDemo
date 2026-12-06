@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Order\Database\Factories;
+namespace App\Modules\Order\Infrastructure\Factories;
 
-use App\Modules\Domains\Order\Enums\OrderStatus;
-use App\Modules\Domains\Order\Models\Order;
+use App\Modules\Order\Domain\OrderStatus;
+use App\Modules\Order\Infrastructure\Order;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class OrderFactory extends Factory

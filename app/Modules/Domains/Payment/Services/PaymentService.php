@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Modules\Domains\Payment\Services;
 
-use App\Modules\Domains\Order\Models\Order;
 use App\Modules\Domains\Payment\Enums\PaymentGatewayType;
 use App\Modules\Domains\Payment\Enums\PaymentType;
 use App\Modules\Domains\Payment\Gateways\BalanceGateway;
 use App\Modules\Domains\Payment\Gateways\PaymentGateway;
 use App\Modules\Domains\Payment\Models\PaymentRecord;
 use App\Modules\Domains\Payment\Models\Wallet;
+use App\Modules\Order\Infrastructure\Order;
 use Illuminate\Support\Facades\DB;
 
 class PaymentService

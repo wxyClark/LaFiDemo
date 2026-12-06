@@ -6,7 +6,7 @@ namespace App\Modules\Domains\AfterSale\Database\Factories;
 
 use App\Modules\Domains\AfterSale\Enums\AfterSaleType;
 use App\Modules\Domains\AfterSale\Models\AfterSale;
-use App\Modules\Domains\Order\Models\Order;
+use App\Modules\Order\Infrastructure\Order;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AfterSaleFactory extends Factory

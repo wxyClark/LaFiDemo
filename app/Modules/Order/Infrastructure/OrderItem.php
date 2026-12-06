@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Order\Models;
+namespace App\Modules\Order\Infrastructure;
 
 use App\Modules\Domains\Catalog\Models\Sku;
-use App\Modules\Domains\Order\Database\Factories\OrderItemFactory;
+use App\Modules\Order\Infrastructure\Factories\OrderItemFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
