@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Fulfillment\Models;
+namespace App\Modules\Fulfillment\Infrastructure;
 
-use App\Modules\Domains\Fulfillment\Database\Factories\FulfillmentFactory;
-use App\Modules\Domains\Fulfillment\Enums\FulfillmentStatus;
-use App\Modules\Domains\Fulfillment\Enums\FulfillmentType;
+use App\Modules\Fulfillment\Domain\FulfillmentStatus;
+use App\Modules\Fulfillment\Domain\FulfillmentType;
+use App\Modules\Fulfillment\Infrastructure\Factories\FulfillmentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

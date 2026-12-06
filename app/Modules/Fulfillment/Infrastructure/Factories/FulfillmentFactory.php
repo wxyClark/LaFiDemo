@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Fulfillment\Database\Factories;
+namespace App\Modules\Fulfillment\Infrastructure\Factories;
 
-use App\Modules\Domains\Fulfillment\Enums\FulfillmentType;
-use App\Modules\Domains\Fulfillment\Models\Fulfillment;
+use App\Modules\Fulfillment\Domain\FulfillmentType;
+use App\Modules\Fulfillment\Infrastructure\Fulfillment;
 use App\Modules\Order\Infrastructure\Order;
 use Illuminate\Database\Eloquent\Factories\Factory;
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Fulfillment\Services;
+namespace App\Modules\Fulfillment\Application;
 
 use App\Modules\Domains\Catalog\Enums\ProductType;
-use App\Modules\Domains\Fulfillment\Enums\FulfillmentType;
-use App\Modules\Domains\Fulfillment\Models\Fulfillment;
-use App\Modules\Domains\Fulfillment\Models\Shipment;
-use App\Modules\Domains\Fulfillment\Models\VirtualCode;
+use App\Modules\Fulfillment\Domain\FulfillmentType;
+use App\Modules\Fulfillment\Infrastructure\Fulfillment;
+use App\Modules\Fulfillment\Infrastructure\Shipment;
+use App\Modules\Fulfillment\Infrastructure\VirtualCode;
 use App\Modules\Order\Infrastructure\Order;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;

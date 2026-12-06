@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Fulfillment\Enums;
+namespace App\Modules\Fulfillment\Domain;
 
 enum FulfillmentStatus: string
 {
