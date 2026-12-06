@@ -61,11 +61,16 @@ test('three panels render and admin resource pages open', function (): void {
 
     $this->actingAs($admin, 'admin');
     foreach (array_merge($index, $create) as $path) {
+        // 商品创建被 ProductPolicy 基线禁用（创建走 Catalog Application 用例，
+        // 见 ProductPolicy docblock），Filament 5.12 起正确强制该 Policy → 403。
+        // 其余资源页 super_admin 可访问 → 200。
+        $expected = $path === 'admin/products/create' ? 403 : 200;
+
         try {
             $code = $this->get('/'.$path)->getStatusCode();
         } catch (Throwable $e) {
             $code = 'EXC:'.get_class($e).':'.substr($e->getMessage(), 0, 120);
         }
-        expect($code)->toBe(200);
+        expect($code)->toBe($expected);
     }
 });

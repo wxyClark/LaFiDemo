@@ -1,10 +1,12 @@
 <?php
 
 use App\Filament\Tenant\Resources\ProductResource;
+use App\Filament\Tenant\Resources\StockResource;
 use App\Filament\Tenant\Resources\VariantResource;
 use App\Models\User;
 use App\Modules\Catalog\Infrastructure\ProductVariant;
 use App\Modules\Domains\Catalog\Models\Product;
+use App\Modules\Inventory\Infrastructure\Stock;
 use App\Modules\Tenancy\Application\CurrentTenant;
 use App\Modules\Tenancy\Application\TenantContext;
 use App\Modules\Tenancy\Domain\Tenant;
@@ -48,4 +50,24 @@ test('tenant policies deny cross-tenant record access', function (): void {
 
     expect($tenantUser->can('view', $productB))->toBeFalse()
         ->and($tenantUser->can('update', $productB))->toBeFalse();
+});
+
+/** 库存余额资源（Inventory 四层模块）同样按 CurrentTenant 过滤（AGENTS.md §1）。
+ *  阶段 1 解耦 Filament 入口时，此行为必须保持不变。 */
+test('stock resource scopes its query to the resolved tenant', function (): void {
+    $tenantA = Tenant::factory()->create();
+    $tenantB = Tenant::factory()->create();
+
+    $variantA = ProductVariant::factory()->forTenant($tenantA)->create();
+    $variantB = ProductVariant::factory()->forTenant($tenantB)->create();
+
+    $stockA = Stock::factory()->forVariant($tenantA, $variantA)->create();
+    $stockB = Stock::factory()->forVariant($tenantB, $variantB)->create();
+
+    app(CurrentTenant::class)->set(TenantContext::forTenant($tenantA->id));
+
+    $stockIds = StockResource::getEloquentQuery()->pluck('id')->all();
+
+    expect(in_array($stockA->id, $stockIds, true))->toBeTrue()
+        ->and(in_array($stockB->id, $stockIds, true))->toBeFalse();
 });
