@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\OrderResource\Pages;
-use App\Modules\Domains\Order\Enums\OrderStatus;
-use App\Modules\Domains\Order\Models\Order;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
+use App\Modules\Order\Domain\OrderStatus;
+use App\Modules\Order\Infrastructure\Order;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;

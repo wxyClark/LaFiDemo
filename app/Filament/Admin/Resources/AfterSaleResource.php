@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\AfterSaleResource\Pages;
-use App\Modules\Domains\AfterSale\Enums\AfterSaleStatus;
-use App\Modules\Domains\AfterSale\Enums\AfterSaleType;
-use App\Modules\Domains\AfterSale\Models\AfterSale;
+use App\Modules\AfterSale\Domain\AfterSaleStatus;
+use App\Modules\AfterSale\Domain\AfterSaleType;
+use App\Modules\AfterSale\Infrastructure\AfterSale;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

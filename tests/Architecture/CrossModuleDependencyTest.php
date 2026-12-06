@@ -23,6 +23,26 @@ declare(strict_types=1);
  */
 
 /**
+ * ADR-0002 §f no-growth 快照：阶段 2 电商核心折叠后，跨模块直取
+ * Catalog\Infrastructure\* 的**既有遗留债**（容忍；新增引用仍阻断）。
+ *
+ * 这些是 Domains 扁平时代互相直取对方 Models\ 的遗留依赖，随 ADR-0002 §f
+ * 收敛逐步清零（把跨模块访问改经目标模块公开 Application\ 用例/只读查询接口）。
+ * 快照格式 = 守卫 violations 的完整字符串（'<file> 依赖 <namespace>（<layer>）'）。
+ */
+const LEGACY_INFRASTRUCTURE_REFS = [
+    'app/Modules/AfterSale/Application/AfterSaleService.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
+    'app/Modules/Cart/Infrastructure/CartItem.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
+    'app/Modules/Cart/Infrastructure/Factories/CartItemFactory.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
+    'app/Modules/Cart/Application/CartService.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
+    'app/Modules/Order/Infrastructure/OrderItem.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
+    'app/Modules/Order/Infrastructure/Factories/OrderItemFactory.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
+    'app/Modules/Order/Application/OrderService.php 依赖 App\Modules\Catalog\Infrastructure\Sku（Infrastructure）',
+    'app/Modules/Notification/Application/SendLowStockNotification.php 依赖 App\Modules\Catalog\Infrastructure\Product（Infrastructure）',
+    'app/Modules/CrossSell/Product/Models/ProductBundle.php 依赖 App\Modules\Catalog\Infrastructure\Factories\ProductBundleFactory（Infrastructure）',
+];
+
+/**
  * 判断被 use 的命名空间是否命中「四层域模块」的持久化内部层。
  *
  * @return array{key: string, layer: string}|null
@@ -88,5 +108,8 @@ it('业务模块代码不得 use 其他四层域模块的 Infrastructure 层', f
         }
     }
 
-    expect($violations)->toBe([]);
+    // no-growth（ADR-0002 §f）：快照内的既有遗留债容忍，快照外新增引用阻断。
+    $unexpected = array_values(array_diff($violations, LEGACY_INFRASTRUCTURE_REFS));
+
+    expect($unexpected)->toBe([]);
 });

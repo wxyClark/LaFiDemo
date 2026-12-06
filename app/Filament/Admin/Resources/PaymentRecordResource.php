@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\PaymentRecordResource\Pages;
-use App\Modules\Domains\Payment\Enums\PaymentGatewayType;
-use App\Modules\Domains\Payment\Enums\PaymentType;
-use App\Modules\Domains\Payment\Models\PaymentRecord;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
+use App\Modules\Payment\Domain\PaymentGatewayType;
+use App\Modules\Payment\Domain\PaymentType;
+use App\Modules\Payment\Infrastructure\PaymentRecord;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;

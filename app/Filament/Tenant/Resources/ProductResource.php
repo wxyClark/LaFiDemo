@@ -4,8 +4,8 @@ namespace App\Filament\Tenant\Resources;
 
 use App\Filament\Tenant\Resources\ProductResource\Pages;
 use App\Modules\Catalog\Application\UpdateProductStatus;
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Models\Product;
+use App\Modules\Catalog\Domain\ProductStatus;
+use App\Modules\Catalog\Infrastructure\Product;
 use App\Modules\Tenancy\Application\CurrentTenant;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;

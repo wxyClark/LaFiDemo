@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ProductResource\Pages;
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Enums\ProductType;
-use App\Modules\Domains\Catalog\Models\Product;
+use App\Modules\Catalog\Domain\ProductStatus;
+use App\Modules\Catalog\Domain\ProductType;
+use App\Modules\Catalog\Infrastructure\Product;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;
