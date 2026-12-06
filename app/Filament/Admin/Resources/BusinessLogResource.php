@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\BusinessLogResource\Pages;
-use App\Modules\Domains\Logging\Enums\LogLevel;
-use App\Modules\Domains\Logging\Models\BusinessLog;
+use App\Modules\Base\Domain\LogLevel;
+use App\Modules\Base\Infrastructure\BusinessLog;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Logging\Models;
+namespace App\Modules\Base\Infrastructure;
 
-use App\Modules\Domains\Logging\Enums\LogLevel;
+use App\Modules\Base\Domain\LogLevel;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
