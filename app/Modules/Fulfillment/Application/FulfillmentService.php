@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Fulfillment\Application;
 
-use App\Modules\Domains\Catalog\Enums\ProductType;
+use App\Modules\Catalog\Domain\ProductType;
 use App\Modules\Fulfillment\Domain\FulfillmentType;
 use App\Modules\Fulfillment\Infrastructure\Fulfillment;
 use App\Modules\Fulfillment\Infrastructure\Shipment;

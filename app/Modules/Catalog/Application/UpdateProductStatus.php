@@ -2,8 +2,8 @@
 
 namespace App\Modules\Catalog\Application;
 
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Models\Product;
+use App\Modules\Catalog\Domain\ProductStatus;
+use App\Modules\Catalog\Infrastructure\Product;
 use App\Modules\Tenancy\Application\CurrentTenant;
 use App\Modules\Tenancy\Application\TenantContext;
 use Illuminate\Support\Facades\Log;

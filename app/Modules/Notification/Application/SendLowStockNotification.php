@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Notification\Application;
 
 use App\Modules\Auth\Infrastructure\Admin;
-use App\Modules\Domains\Catalog\Models\Product;
+use App\Modules\Catalog\Infrastructure\Product;
 use App\Modules\Notification\Infrastructure\AdminNotification;
 
 class SendLowStockNotification

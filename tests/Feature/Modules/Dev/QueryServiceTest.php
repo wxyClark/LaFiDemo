@@ -1,10 +1,10 @@
 <?php
 
 use App\Models\User;
+use App\Modules\Catalog\Infrastructure\Product;
 use App\Modules\Dev\Models\Query;
 use App\Modules\Dev\Repositories\Dev\QueryRepository;
 use App\Modules\Dev\Services\Dev\QueryService;
-use App\Modules\Domains\Catalog\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;

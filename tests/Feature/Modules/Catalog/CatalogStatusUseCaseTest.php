@@ -2,10 +2,10 @@
 
 use App\Modules\Catalog\Application\UpdateProductStatus;
 use App\Modules\Catalog\Application\UpdateVariantStatus;
+use App\Modules\Catalog\Domain\ProductStatus;
 use App\Modules\Catalog\Domain\VariantStatus;
+use App\Modules\Catalog\Infrastructure\Product;
 use App\Modules\Catalog\Infrastructure\ProductVariant;
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Models\Product;
 use App\Modules\Tenancy\Application\CurrentTenant;
 use App\Modules\Tenancy\Application\TenantContext;
 use App\Modules\Tenancy\Domain\Tenant;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Catalog\Enums;
+namespace App\Modules\Catalog\Domain;
 
 enum ProductType: string
 {

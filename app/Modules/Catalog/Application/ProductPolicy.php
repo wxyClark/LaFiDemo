@@ -3,7 +3,7 @@
 namespace App\Modules\Catalog\Application;
 
 use App\Models\User;
-use App\Modules\Domains\Catalog\Models\Product;
+use App\Modules\Catalog\Infrastructure\Product;
 use App\Modules\Tenancy\Application\CurrentTenant;
 use App\Modules\Tenancy\Domain\UserRole;
 

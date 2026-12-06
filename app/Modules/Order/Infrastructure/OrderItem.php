@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Order\Infrastructure;
 
-use App\Modules\Domains\Catalog\Models\Sku;
+use App\Modules\Catalog\Infrastructure\Sku;
 use App\Modules\Order\Infrastructure\Factories\OrderItemFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

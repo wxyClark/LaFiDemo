@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\FulfillmentResource\Pages;
-use App\Modules\Domains\Fulfillment\Enums\FulfillmentStatus;
-use App\Modules\Domains\Fulfillment\Enums\FulfillmentType;
-use App\Modules\Domains\Fulfillment\Models\Fulfillment;
+use App\Modules\Fulfillment\Domain\FulfillmentStatus;
+use App\Modules\Fulfillment\Domain\FulfillmentType;
+use App\Modules\Fulfillment\Infrastructure\Fulfillment;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

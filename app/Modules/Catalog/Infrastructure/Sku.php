@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Catalog\Models;
+namespace App\Modules\Catalog\Infrastructure;
 
-use App\Modules\Domains\Catalog\Database\Factories\SkuFactory;
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
+use App\Modules\Catalog\Domain\ProductStatus;
+use App\Modules\Catalog\Infrastructure\Factories\SkuFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\CrossSell\Product\Models;
 
+use App\Modules\Catalog\Infrastructure\Factories\ProductBundleFactory;
 use App\Modules\CrossSell\Product\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Database\Factories\ProductBundleFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

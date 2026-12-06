@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Catalog\Repositories;
+namespace App\Modules\Catalog\Infrastructure;
 
-use App\Modules\Domains\Catalog\Models\Product;
 use Illuminate\Support\Collection;
 
 interface ProductRepositoryInterface

@@ -6,8 +6,8 @@ namespace App\Modules\Order\Application;
 
 use App\Modules\Cart\Application\CartService;
 use App\Modules\Cart\Infrastructure\Cart;
-use App\Modules\Domains\Catalog\Enums\ProductType;
-use App\Modules\Domains\Catalog\Models\Sku;
+use App\Modules\Catalog\Domain\ProductType;
+use App\Modules\Catalog\Infrastructure\Sku;
 use App\Modules\Order\Domain\OrderStatus;
 use App\Modules\Order\Infrastructure\Order;
 use App\Modules\Order\Infrastructure\OrderItem;

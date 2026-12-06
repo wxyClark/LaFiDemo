@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Catalog\Database\Factories;
+namespace App\Modules\Catalog\Infrastructure\Factories;
 
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Models\ProductBundle;
+use App\Modules\Catalog\Domain\ProductStatus;
+use App\Modules\Catalog\Infrastructure\ProductBundle;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProductBundleFactory extends Factory

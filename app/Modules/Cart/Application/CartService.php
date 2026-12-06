@@ -6,7 +6,7 @@ namespace App\Modules\Cart\Application;
 
 use App\Modules\Cart\Infrastructure\Cart;
 use App\Modules\Cart\Infrastructure\CartItem;
-use App\Modules\Domains\Catalog\Models\Sku;
+use App\Modules\Catalog\Infrastructure\Sku;
 use Illuminate\Database\Eloquent\Collection;
 
 class CartService

@@ -3,9 +3,9 @@
 use App\Models\User;
 use App\Modules\Cart\Application\CartService;
 use App\Modules\Cart\Infrastructure\Cart;
-use App\Modules\Domains\Catalog\Database\Factories\ProductFactory;
-use App\Modules\Domains\Catalog\Database\Factories\SkuFactory;
-use App\Modules\Domains\Catalog\Enums\ProductType;
+use App\Modules\Catalog\Domain\ProductType;
+use App\Modules\Catalog\Infrastructure\Factories\ProductFactory;
+use App\Modules\Catalog\Infrastructure\Factories\SkuFactory;
 use App\Modules\Order\Application\OrderService;
 use App\Modules\Order\Domain\OrderStatus;
 use App\Modules\Order\Infrastructure\Order;

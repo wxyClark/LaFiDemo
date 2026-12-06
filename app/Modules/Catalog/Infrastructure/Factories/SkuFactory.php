@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Catalog\Database\Factories;
+namespace App\Modules\Catalog\Infrastructure\Factories;
 
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Models\Product;
-use App\Modules\Domains\Catalog\Models\Sku;
+use App\Modules\Catalog\Domain\ProductStatus;
+use App\Modules\Catalog\Infrastructure\Product;
+use App\Modules\Catalog\Infrastructure\Sku;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SkuFactory extends Factory

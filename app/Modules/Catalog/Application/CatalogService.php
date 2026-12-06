@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Catalog\Services;
+namespace App\Modules\Catalog\Application;
 
-use App\Modules\Domains\Catalog\Enums\ProductStatus;
-use App\Modules\Domains\Catalog\Enums\ProductType;
-use App\Modules\Domains\Catalog\Models\BundleItem;
-use App\Modules\Domains\Catalog\Models\Product;
-use App\Modules\Domains\Catalog\Models\ProductBundle;
-use App\Modules\Domains\Catalog\Models\Sku;
+use App\Modules\Catalog\Domain\ProductStatus;
+use App\Modules\Catalog\Domain\ProductType;
+use App\Modules\Catalog\Infrastructure\BundleItem;
+use App\Modules\Catalog\Infrastructure\Product;
+use App\Modules\Catalog\Infrastructure\ProductBundle;
+use App\Modules\Catalog\Infrastructure\Sku;
 use Illuminate\Support\Facades\Cache;
 
 class CatalogService

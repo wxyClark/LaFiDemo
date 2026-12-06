@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Cart\Infrastructure;
 
 use App\Modules\Cart\Infrastructure\Factories\CartItemFactory;
-use App\Modules\Domains\Catalog\Models\Sku;
+use App\Modules\Catalog\Infrastructure\Sku;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
