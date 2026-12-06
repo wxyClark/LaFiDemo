@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\Domains\Address\Http\Controllers;
+namespace App\Modules\Address\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Domains\Address\Http\Requests\AddressChildrenRequest;
-use App\Modules\Domains\Address\Services\AddressService;
+use App\Modules\Address\Application\AddressService;
+use App\Modules\Address\Http\Requests\AddressChildrenRequest;
 use Illuminate\Http\JsonResponse;
 
 class AddressApiController extends Controller

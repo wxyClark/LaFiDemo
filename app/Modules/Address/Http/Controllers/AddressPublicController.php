@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Address\Http\Controllers;
+namespace App\Modules\Address\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Domains\Address\Enums\AddressLevel;
-use App\Modules\Domains\Address\Models\Address;
+use App\Modules\Address\Domain\AddressLevel;
+use App\Modules\Address\Infrastructure\Address;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
