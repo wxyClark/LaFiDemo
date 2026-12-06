@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Database\Factories;
+namespace App\Modules\Payment\Infrastructure\Factories;
 
-use App\Modules\Domains\Payment\Models\Wallet;
+use App\Modules\Payment\Infrastructure\Wallet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WalletFactory extends Factory

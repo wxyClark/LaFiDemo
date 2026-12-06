@@ -2,14 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Gateways;
+namespace App\Modules\Payment\Infrastructure;
 
-use App\Modules\Domains\Payment\Enums\PaymentGatewayType;
-use App\Modules\Domains\Payment\Enums\PaymentType;
-use App\Modules\Domains\Payment\Models\PaymentRecord;
-use App\Modules\Domains\Payment\Models\Wallet;
 use App\Modules\Order\Domain\OrderStatus;
 use App\Modules\Order\Infrastructure\Order;
+use App\Modules\Payment\Domain\PaymentGatewayType;
+use App\Modules\Payment\Domain\PaymentType;
 use Illuminate\Support\Facades\DB;
 
 class BalanceGateway implements PaymentGateway

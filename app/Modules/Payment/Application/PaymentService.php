@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Services;
+namespace App\Modules\Payment\Application;
 
-use App\Modules\Domains\Payment\Enums\PaymentGatewayType;
-use App\Modules\Domains\Payment\Enums\PaymentType;
-use App\Modules\Domains\Payment\Gateways\BalanceGateway;
-use App\Modules\Domains\Payment\Gateways\PaymentGateway;
-use App\Modules\Domains\Payment\Models\PaymentRecord;
-use App\Modules\Domains\Payment\Models\Wallet;
 use App\Modules\Order\Infrastructure\Order;
+use App\Modules\Payment\Domain\PaymentGatewayType;
+use App\Modules\Payment\Domain\PaymentType;
+use App\Modules\Payment\Infrastructure\BalanceGateway;
+use App\Modules\Payment\Infrastructure\PaymentGateway;
+use App\Modules\Payment\Infrastructure\PaymentRecord;
+use App\Modules\Payment\Infrastructure\Wallet;
 use Illuminate\Support\Facades\DB;
 
 class PaymentService

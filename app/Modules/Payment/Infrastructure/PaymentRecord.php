@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Models;
+namespace App\Modules\Payment\Infrastructure;
 
-use App\Modules\Domains\Payment\Database\Factories\PaymentRecordFactory;
-use App\Modules\Domains\Payment\Enums\PaymentType;
+use App\Modules\Payment\Domain\PaymentType;
+use App\Modules\Payment\Infrastructure\Factories\PaymentRecordFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 

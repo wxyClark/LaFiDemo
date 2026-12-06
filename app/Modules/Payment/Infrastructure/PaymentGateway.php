@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Gateways;
+namespace App\Modules\Payment\Infrastructure;
 
-use App\Modules\Domains\Payment\Models\PaymentRecord;
 use App\Modules\Order\Infrastructure\Order;
 
 interface PaymentGateway

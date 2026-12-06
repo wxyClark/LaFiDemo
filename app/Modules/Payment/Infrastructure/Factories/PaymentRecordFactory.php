@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Database\Factories;
+namespace App\Modules\Payment\Infrastructure\Factories;
 
-use App\Modules\Domains\Payment\Enums\PaymentType;
-use App\Modules\Domains\Payment\Models\PaymentRecord;
+use App\Modules\Payment\Domain\PaymentType;
+use App\Modules\Payment\Infrastructure\PaymentRecord;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PaymentRecordFactory extends Factory

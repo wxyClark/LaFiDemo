@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Models;
+namespace App\Modules\Payment\Infrastructure;
 
-use App\Modules\Domains\Payment\Database\Factories\WalletFactory;
+use App\Modules\Payment\Infrastructure\Factories\WalletFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Payment\Enums;
+namespace App\Modules\Payment\Domain;
 
 enum PaymentGatewayType: string
 {

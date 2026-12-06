@@ -9,8 +9,8 @@ use App\Modules\Domains\AfterSale\Enums\AfterSaleType;
 use App\Modules\Domains\AfterSale\Models\AfterSale;
 use App\Modules\Domains\Catalog\Enums\ProductType;
 use App\Modules\Domains\Catalog\Models\Sku;
-use App\Modules\Domains\Payment\Services\PaymentService;
 use App\Modules\Order\Infrastructure\Order;
+use App\Modules\Payment\Application\PaymentService;
 use Illuminate\Support\Facades\DB;
 
 class AfterSaleService
