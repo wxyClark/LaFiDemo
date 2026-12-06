@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\AfterSale\Enums;
+namespace App\Modules\AfterSale\Domain;
 
 enum AfterSaleType: string
 {

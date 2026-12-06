@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\AfterSale\Services;
+namespace App\Modules\AfterSale\Application;
 
-use App\Modules\Domains\AfterSale\Enums\AfterSaleStatus;
-use App\Modules\Domains\AfterSale\Enums\AfterSaleType;
-use App\Modules\Domains\AfterSale\Models\AfterSale;
+use App\Modules\AfterSale\Domain\AfterSaleStatus;
+use App\Modules\AfterSale\Domain\AfterSaleType;
+use App\Modules\AfterSale\Infrastructure\AfterSale;
 use App\Modules\Domains\Catalog\Enums\ProductType;
 use App\Modules\Domains\Catalog\Models\Sku;
 use App\Modules\Order\Infrastructure\Order;

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\AfterSale\Models;
+namespace App\Modules\AfterSale\Infrastructure;
 
-use App\Modules\Domains\AfterSale\Database\Factories\AfterSaleFactory;
-use App\Modules\Domains\AfterSale\Enums\AfterSaleStatus;
-use App\Modules\Domains\AfterSale\Enums\AfterSaleType;
+use App\Modules\AfterSale\Domain\AfterSaleStatus;
+use App\Modules\AfterSale\Domain\AfterSaleType;
+use App\Modules\AfterSale\Infrastructure\Factories\AfterSaleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 

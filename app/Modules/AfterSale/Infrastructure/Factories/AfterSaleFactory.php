@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\AfterSale\Database\Factories;
+namespace App\Modules\AfterSale\Infrastructure\Factories;
 
-use App\Modules\Domains\AfterSale\Enums\AfterSaleType;
-use App\Modules\Domains\AfterSale\Models\AfterSale;
+use App\Modules\AfterSale\Domain\AfterSaleType;
+use App\Modules\AfterSale\Infrastructure\AfterSale;
 use App\Modules\Order\Infrastructure\Order;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
