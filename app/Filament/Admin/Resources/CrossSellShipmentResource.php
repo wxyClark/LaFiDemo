@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\CrossSellShipmentResource\Pages;
-use App\Modules\CrossSell\Fulfillment\Enums\ShipmentStatus;
-use App\Modules\CrossSell\Fulfillment\Models\Shipment;
+use App\Modules\CrossSell\Domain\ShipmentStatus;
+use App\Modules\CrossSell\Infrastructure\Shipment;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

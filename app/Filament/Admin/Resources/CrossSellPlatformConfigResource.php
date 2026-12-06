@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\CrossSellPlatformConfigResource\Pages;
-use App\Modules\CrossSell\Warehouse\Enums\PlatformType;
-use App\Modules\CrossSell\Warehouse\Models\PlatformConfig;
+use App\Modules\CrossSell\Domain\PlatformType;
+use App\Modules\CrossSell\Infrastructure\PlatformConfig;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;

@@ -6,9 +6,9 @@ namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\CrossSellOrderResource\OrderExporter;
 use App\Filament\Admin\Resources\CrossSellOrderResource\Pages;
-use App\Modules\CrossSell\Order\Enums\OrderStatus;
-use App\Modules\CrossSell\Order\Models\Order;
-use App\Modules\CrossSell\Warehouse\Enums\PlatformType;
+use App\Modules\CrossSell\Domain\OrderStatus;
+use App\Modules\CrossSell\Domain\PlatformType;
+use App\Modules\CrossSell\Infrastructure\Order;
 use App\Modules\Infrastructure\Filament\Concerns\HasResourcePermission;
 use BackedEnum;
 use Filament\Actions;
