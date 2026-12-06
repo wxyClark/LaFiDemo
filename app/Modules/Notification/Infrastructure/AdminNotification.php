@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Notification\Models;
+namespace App\Modules\Notification\Infrastructure;
 
 use App\Modules\Auth\Infrastructure\Admin;
 use Illuminate\Database\Eloquent\Model;

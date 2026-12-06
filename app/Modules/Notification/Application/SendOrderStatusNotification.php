@@ -2,11 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Notification\Listeners;
+namespace App\Modules\Notification\Application;
 
 use App\Modules\Auth\Infrastructure\Admin;
-use App\Modules\Domains\Notification\Events\OrderStatusChanged;
-use App\Modules\Domains\Notification\Models\AdminNotification;
+use App\Modules\Notification\Infrastructure\AdminNotification;
 
 class SendOrderStatusNotification
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Notification\Events;
+namespace App\Modules\Notification\Application;
 
 use App\Modules\CrossSell\Order\Models\Order;
 use Illuminate\Foundation\Events\Dispatchable;
