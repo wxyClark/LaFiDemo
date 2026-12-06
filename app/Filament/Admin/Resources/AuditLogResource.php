@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\AuditLogResource\Pages;
-use App\Modules\Domains\Base\Logging\Models\AdminAuditLog;
+use App\Modules\Base\Infrastructure\AdminAuditLog;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;
