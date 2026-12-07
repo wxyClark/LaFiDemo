@@ -93,9 +93,10 @@ app/Modules/
   - Filament `$model` 绑定、组合根 `Gate::policy` 注册（声明式/结构性）；
   - **导入方自身属 `Infrastructure/` 层**（Eloquent 关联 `belongsTo`/`hasMany`、`newFactory()`/`::factory()`）—— 属数据映射，非业务动作。
   - 故 `Infrastructure/` 层导入方豁免；业务动作层（`Application/`/`Domain/`/`Http/`）直取其他四层模块 `Infrastructure\` 仍阻断。
-- **暂不硬拦（遗留债）**：扁平模块 `Domains/*`、`CrossSell/*` 的 `Models\` 跨子域 use，以及跨容器（如 `Catalog ↔ Domains\Catalog`）。这些在收敛前**不 fail 测试**，记录在收敛清单逐步缩减；待收敛后再纳入 no-growth 快照守卫。
+- **遗留债已清零（2026-12-07）**：扁平模块 `Domains/*`、`CrossSell/*` 的 `Models\` 跨子域直取，以及跨容器（如 `Catalog ↔ Domains\Catalog`），在阶段 2 电商核心折叠（PR #28）与 CrossSell 折叠（PR #30）后已全部收敛；跨模块 `Catalog\Infrastructure\` 直取的 no-growth 快照于 PR #33 清空，守卫现为**零违规、空快照**。新增任何跨模块 `Infrastructure\` 直取（非豁免）即阻断。
+- **Filament 入口层不在本守卫范围**：`tests/Architecture/CrossModuleDependencyTest.php` 只扫 `app/Modules/**`。Filament 入口层的约束口径见 §6 判据 3 与 §2 豁免清单（当前为文档口径，未机器强制）。
 
-> ⚠️ 评审要点：是否同意「结构性引用（Filament `$model`/组合根 Policy）不作为违规、只守业务模块边界」？若要求字面严格执行 §e，则需一次侵入性 Filament 重构（`$model` 无法在不重写资源前提下避开模型类引用），风险高、收益低。
+> ✅ 评审要点（已关闭，2026-12-07）：同意「结构性引用（Filament `$model`/组合根 Policy、`Infrastructure/` 层导入方的 Eloquent 关联与工厂）不作为违规、只守业务模块边界」。字面严格执行 §e 需一次侵入性 Filament 重构（`$model` 无法在不重写资源前提下避开模型类引用），风险高、收益低，故不采纳。
 
 ---
 
@@ -175,10 +176,15 @@ app/Modules/
 
 ## 6. 完成判据（收敛完成的定义）
 
-1. `app/Modules/` 下仅存在四层域模块（+ `Infrastructure` 共享 + 支撑 `Dev/Exports/Jobs`）；无 `Domains/`、`CrossSell/`。
+1. `app/Modules/` 下仅存在四层域模块（+ `Infrastructure` 共享 + 支撑 `Dev/Exports/Jobs`）；无**扁平遗留容器**（`Domains/`）。
+   - `CrossSell/` 已按归属决策方案（`docs/superpowers/specs/2026-12-05-phase2-crosssell-ownership-design.md`）§6.1 方案 A 收敛为独立四层域模块，属**目标形态**，不再算遗留（判据原表述「无 `CrossSell/`」已过期，见文末裁定）。
 2. 架构测试：四层 `Infrastructure` 零违规、无白名单；扁平 `Models` 直取为零（no-growth 快照清空）。
-3. Filament 不直接 `use` 任何模块 `Models`。
+3. **Filament 业务动作不得直取模块 `Infrastructure\`**（验收口径见 §2，2026-12-07 裁定）。
+   - 与 §2 一致：`$model` 绑定、`::class` 引用、类型提示属**声明式/结构性** → 豁免；业务动作（写、事务、状态转换）必须走模块公开 `Application\` 用例。
+   - 实测时点（2026-12-07）：40 个 Filament 文件引用模块 `Infrastructure\`，其中 **38 个**为纯声明式（`$model`/`::class`/`?Model $record` 类型提示），**2 个**（`CrossSellInventoryResource`、`CrossSellProductResource`）仅含 `::pluck()` 下拉选项读查询，**无业务写动作**。
 4. `composer run ci` 绿；迁移空库安装 + 升级路径验证通过。
+
+> **评审裁定（2026-12-07）**：判据 3 原表述「Filament 不直接 `use` 任何模块 `Models`」与 §2 豁免口径冲突——Filament `$model` 绑定必须引用模型类，无法在不重写全部资源的前提下规避。故按 §2 口径裁定为**业务动作层面**的约束（原 §2 评审要点关闭），不再要求字面零直取。判据 1 同步修正 `CrossSell/` 表述。
 
 ---
 

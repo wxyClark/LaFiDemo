@@ -17,9 +17,12 @@ declare(strict_types=1);
  *     `newFactory()`/`::factory()`）——属数据映射，非业务动作。
  * - 业务动作（`Application/`、`Domain/`、`Http/` 层导入方）直取其他四层模块的
  *   `Infrastructure\` 仍违规；必须经目标模块公开 `Application\` 用例或只读查询接口。
- * - 扁平遗留模块（Domains/*、CrossSell/*）内部相互直取对方 Models\（100+ 处）
- *   与跨容器（如 Catalog ↔ Domains\Catalog）属**遗留债**，随 ADR-0002 §f 收敛
- *   逐步清零；收敛前暂不硬拦，收敛后纳入 no-growth 快照守卫。
+ * - **Filament 入口层（`app/Filament/**`）不在本守卫范围**：本测试只扫 `app/Modules/**`。
+ *   Filament 的约束口径见 ADR-0002 §6 判据 3（2026-12-07 裁定：只约束业务动作，
+ *   `$model`/`::class`/类型提示等声明式引用豁免），当前为文档口径、未机器强制。
+ * - 扁平遗留模块（Domains/*、CrossSell/*）的跨子域 Models\ 直取与跨容器引用属**遗留债**，
+ *   已于阶段 2 折叠（PR #28/#30）收敛；跨模块 Catalog\Infrastructure\ 直取的 no-growth
+ *   快照于 PR #33 清空，现为**零违规、空快照**。新增任何跨模块直取（非豁免）即阻断。
  *
  * 本测试为 lint 式架构守卫：扫描 app/Modules/ 下 PHP 文件的 use 语句，
  * 不依赖数据库/网络，可在任意顺序、任意引擎下运行。
