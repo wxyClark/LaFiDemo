@@ -167,3 +167,11 @@ Expected: 无未提交改动（Task 2 已含全部代码改动）
 3 个 Task 全部完成：Address 折叠为 `app/Modules/Address/`（四层），行为契约测试先补锁、后重构原样绿；`migrate:fresh --seed` 空库安装通过（migration 引用的 `CanonicalCode` 靠兼容别名解析）。门禁 62 passed / 227 assertions、PHPStan `[OK]`、Pint `PASS`。
 
 **Deferred**：`Address\Support\CanonicalCode` 因冻结迁移代码引用保持原位，不在本批删除。
+
+**Deferred 已解决（PR 后续，2026-12-07）**：`CanonicalCode` 已收敛为 `App\Modules\Address\Domain\CanonicalCode`，`app/Modules/Domains/` 容器**彻底移除**（ADR-0002 §6 判据 1 满足）。
+
+与上文 Step 计划的实现差异（实际实现更优，特此更正）：
+
+- 计划原写「在旧位置 `Domains/Address/Support/` 留转发文件做兼容别名」——但该文件必须留在 `Domains/` 下，会与「消除 `Domains/` 容器」的目标自相矛盾。
+- 实际改为：把 `class_alias()` 放进组合根 `App\Providers\AppServiceProvider::register()`，旧 FQCN 仍解析、但**不再需要任何 `Domains/` 目录**。
+- 附带修正：`class_alias` **必须幂等**（`if (! class_exists(..., false))`）。测试进程内每个用例都重建应用实例并重跑 provider，第二次调用会对已存在别名抛 `Cannot redeclare class` 致命错误；单独跑测试文件不触发，仅全量套件暴露。
