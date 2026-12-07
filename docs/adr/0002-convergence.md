@@ -1,6 +1,6 @@
-# ADR-0002 收敛方案（评审草案）
+# ADR-0002 收敛方案
 
-> 状态：**草案（待评审）**
+> 状态：**已执行（2026-12-07，阶段 0–3 全部完成，§6 四条完成判据满足）**
 > 起草：2026-11-28
 > 关联：[ADR-0002 模块布局对齐](0002-module-layout-alignment.md)（Accepted）
 > 目的：把 `app/Modules/` 下并存的两套模块结构收敛为统一的四层域模块，兑现 ADR-0001 §e / ADR-0002 e 的模块边界。
@@ -160,6 +160,7 @@ app/Modules/
 
 ### 阶段 3 — 收紧守卫
 - 把扁平 `Models` 直取纳入**no-growth 快照**测试（新增引用即 fail），随收敛逐步清零，最终移除快照。
+- ✅ **已完成（2026-12-07）**：阶段 2 折叠（PR #28/#30）清零扁平 `Models` 跨子域直取；跨模块 `Catalog\Infrastructure\` 直取的快照于 PR #33 清空；守卫现为**零违规、空快照**。新增任何跨模块 `Infrastructure\` 直取（非豁免）即阻断。
 
 ---
 
@@ -176,13 +177,18 @@ app/Modules/
 
 ## 6. 完成判据（收敛完成的定义）
 
+> ✅ **四条判据全部满足（2026-12-07，PR #37 / #38）**
+
 1. `app/Modules/` 下仅存在四层域模块（+ `Infrastructure` 共享 + 支撑 `Dev/Exports/Jobs`）；无**扁平遗留容器**（`Domains/`）。
    - `CrossSell/` 已按归属决策方案（`docs/superpowers/specs/2026-12-05-phase2-crosssell-ownership-design.md`）§6.1 方案 A 收敛为独立四层域模块，属**目标形态**，不再算遗留（判据原表述「无 `CrossSell/`」已过期，见文末裁定）。
+   - `Domains/` 已彻底移除（PR #37）：`CanonicalCode` 收敛为 `Address\Domain\CanonicalCode`，冻结迁移的旧 FQCN 靠组合根 `class_alias` 兼容别名解析。
 2. 架构测试：四层 `Infrastructure` 零违规、无白名单；扁平 `Models` 直取为零（no-growth 快照清空）。
 3. **Filament 业务动作不得直取模块 `Infrastructure\`**（验收口径见 §2，2026-12-07 裁定）。
    - 与 §2 一致：`$model` 绑定、`::class` 引用、类型提示属**声明式/结构性** → 豁免；业务动作（写、事务、状态转换）必须走模块公开 `Application\` 用例。
    - 实测时点（2026-12-07）：40 个 Filament 文件引用模块 `Infrastructure\`，其中 **38 个**为纯声明式（`$model`/`::class`/`?Model $record` 类型提示），**2 个**（`CrossSellInventoryResource`、`CrossSellProductResource`）仅含 `::pluck()` 下拉选项读查询，**无业务写动作**。
 4. `composer run ci` 绿；迁移空库安装 + 升级路径验证通过。
+   - 空库安装：CI `migrate:fresh --seed`（MySQL 8.4）。
+   - **升级路径**（PR #38）：`tests/Feature/Database/SchemaUpgradePathTest.php` 断言「回退到中期基线再增量推进」复现空库安装的 schema。
 
 > **评审裁定（2026-12-07）**：判据 3 原表述「Filament 不直接 `use` 任何模块 `Models`」与 §2 豁免口径冲突——Filament `$model` 绑定必须引用模型类，无法在不重写全部资源的前提下规避。故按 §2 口径裁定为**业务动作层面**的约束（原 §2 评审要点关闭），不再要求字面零直取。判据 1 同步修正 `CrossSell/` 表述。
 
