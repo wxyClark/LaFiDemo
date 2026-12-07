@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Domains\Address\Support;
+namespace App\Modules\Address\Domain;
 
 final class CanonicalCode
 {

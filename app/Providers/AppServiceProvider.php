@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Modules\Address\Domain\CanonicalCode;
 use App\Modules\Auth\Infrastructure\AdminRepository;
 use App\Modules\Auth\Infrastructure\AdminRepositoryInterface;
 use App\Modules\Catalog\Application\ProductPolicy;
@@ -27,6 +28,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // 兼容别名：冻结迁移 2026_07_22_000003_add_multi_source_fields_to_addresses_table
+        // 以旧 FQCN `App\Modules\Domains\Address\Support\CanonicalCode` 回填地址码。
+        // 迁移目录冻结（只增不改不删），空库安装仍会执行它，故该命名空间必须可解析。
+        // CanonicalCode 已收敛为 `App\Modules\Address\Domain\CanonicalCode`。
+        // 移除条件：该迁移被新的幂等迁移取代后，删除本行即可（届时 `Domains/` 无残留）。
+        // 兜底：误删会导致 CI 的 `migrate:fresh --seed` 失败。
+        //
+        // 必须幂等：测试进程内每个用例都会重建应用实例并重跑 provider，
+        // 而 class_alias 对已存在的别名会抛 Cannot redeclare 致命错误。
+        // `class_exists(..., false)` 只查符号表、不触发自动加载。
+        if (! class_exists('App\Modules\Domains\Address\Support\CanonicalCode', false)) {
+            class_alias(CanonicalCode::class, 'App\Modules\Domains\Address\Support\CanonicalCode');
+        }
+
         // 请求作用域的当前租户上下文：必须单例（中间件写入、资源/用例读取
         // 同一实例；默认 auto-resolution 每次 make 新实例会丢失上下文）。
         $this->app->singleton(CurrentTenant::class);

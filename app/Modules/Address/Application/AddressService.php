@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Address\Application;
 
+use App\Modules\Address\Domain\CanonicalCode;
 use App\Modules\Address\Infrastructure\Address;
-use App\Modules\Domains\Address\Support\CanonicalCode;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
